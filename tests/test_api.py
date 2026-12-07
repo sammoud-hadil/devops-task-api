@@ -20,3 +20,9 @@ def test_add_and_list_task():
 
 def test_add_task_without_title_fails():
     assert client().post("/api/tasks", json={}).status_code == 400
+
+
+def test_home_page():
+    res = client().get("/")
+    assert res.status_code == 200
+    assert b"Task API" in res.data
