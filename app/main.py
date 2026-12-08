@@ -10,6 +10,10 @@ def create_app():
     app = Flask(__name__)
     tasks = []
 
+    @app.get("/")
+    def home():
+        return app.send_static_file("index.html")
+
     @app.get("/health")
     def health():
         return jsonify(status="UP", version=APP_VERSION)
